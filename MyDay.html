@@ -1,0 +1,3048 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حياتي — My Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #010612;
+      --bg-secondary: #030b1d;
+      --bg-card: #061229;
+      --bg-card-elevated: #091a3b;
+      --bg-card-accent: #0e2552;
+      --text-main: #f0f9ff;
+      --text-muted: #7dd3fc;
+      --accent: #38bdf8;
+      --accent-secondary: #0284c7;
+      --accent-third: #2563eb;
+      --accent-soft: rgba(56, 189, 248, 0.17);
+      --border: rgba(56, 189, 248, 0.28);
+      --shadow: 0 22px 48px rgba(0, 3, 10, 0.88);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --prio-urgent: #f87171;
+      --prio-today: #38bdf8;
+      --prio-later: #2dd4bf;
+      --font-ar: "Cairo", sans-serif;
+      --font-en: "Plus Jakarta Sans", sans-serif;
+    }
+
+    body[data-theme="male"] {
+      --bg-main: #010510;
+      --bg-secondary: #030b1c;
+      --bg-card: #051129;
+      --bg-card-elevated: #08193b;
+      --bg-card-accent: #0d2452;
+      --text-main: #f0f9ff;
+      --text-muted: #7dd3fc;
+      --accent: #38bdf8;
+      --accent-secondary: #2563eb;
+      --accent-third: #06b6d4;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+      --border: rgba(56, 189, 248, 0.3);
+      --shadow: 0 22px 48px rgba(0, 2, 8, 0.9);
+      --prio-urgent: #f87171;
+      --prio-today: #38bdf8;
+      --prio-later: #2dd4bf;
+    }
+
+    body[data-theme="hybrid"] {
+      --bg-main: #020715;
+      --bg-secondary: #060e24;
+      --bg-card: #091533;
+      --bg-card-elevated: #0e1f4a;
+      --bg-card-accent: #142b63;
+      --text-main: #f8fafc;
+      --text-muted: #93c5fd;
+      --accent: #0ea5e9;
+      --accent-secondary: #db2777;
+      --accent-third: #38bdf8;
+      --accent-soft: rgba(14, 165, 233, 0.18);
+      --border: rgba(56, 189, 248, 0.28);
+      --shadow: 0 22px 48px rgba(1, 4, 12, 0.88);
+      --prio-urgent: #fb7185;
+      --prio-today: #38bdf8;
+      --prio-later: #34d399;
+    }
+
+    body[data-theme="female"] {
+      --bg-main: #180614;
+      --bg-secondary: #24091e;
+      --bg-card: #310c29;
+      --bg-card-elevated: #421037;
+      --bg-card-accent: #561547;
+      --text-main: #fdf2f8;
+      --text-muted: #f9a8d4;
+      --accent: #f472b6;
+      --accent-secondary: #c084fc;
+      --accent-third: #ec4899;
+      --accent-soft: rgba(244, 114, 182, 0.2);
+      --border: rgba(244, 114, 182, 0.32);
+      --shadow: 0 22px 46px rgba(15, 2, 12, 0.88);
+      --prio-urgent: #fb7185;
+      --prio-today: #f472b6;
+      --prio-later: #c084fc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-ar);
+      background: linear-gradient(145deg, var(--bg-main), var(--bg-card), var(--bg-secondary));
+      color: var(--text-main);
+      line-height: 1.65;
+      transition: background 0.28s ease, color 0.28s ease;
+    }
+
+    body[lang="en"] {
+      font-family: var(--font-en);
+    }
+
+    .onboarding-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .onboarding-card {
+      width: 100%;
+      max-width: 650px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .onboarding-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-grid-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 3px;
+      padding: 9px;
+      background: var(--bg-card-elevated);
+      border: 1.5px solid var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-grid-icon span {
+      border-radius: 2px;
+      background: var(--accent);
+    }
+
+    .brand-grid-icon span:nth-child(even) {
+      background: var(--accent-secondary);
+    }
+
+    .brand-grid-icon span:nth-child(3n) {
+      background: var(--accent-third);
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .brand-tagline {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .step-progress {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .step-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      padding: 15px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card-elevated);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-accent);
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      font-size: 0.93rem;
+      font-weight: 700;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card-elevated);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    select {
+      min-width: 82px;
+      cursor: pointer;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      background: var(--bg-card-accent);
+    }
+
+    .welcome-message-box {
+      min-height: 125px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card-elevated);
+      border: 1.5px solid var(--accent);
+      font-size: 1.08rem;
+      font-weight: 600;
+      white-space: pre-line;
+      margin-bottom: 18px;
+    }
+
+    .step-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .workspace-wrap {
+      display: none;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    .workspace-wrap.active {
+      display: block;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .main-layout {
+      display: grid;
+      grid-template-columns: 255px 1fr;
+      gap: 20px;
+      align-items: stretch;
+      min-height: calc(100vh - 170px);
+    }
+
+    .side-menu {
+      background: linear-gradient(180deg, var(--bg-card), var(--bg-card-elevated));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+      min-height: 540px;
+    }
+
+    .side-nav-btn {
+      width: 100%;
+      text-align: start;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.97rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .side-nav-btn:hover {
+      background: var(--bg-card-accent);
+      border-color: var(--border);
+    }
+
+    .side-nav-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .main-content-col {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .section-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      flex: 1 1 auto;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    .panel-heading {
+      font-size: 1.28rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .panel-sub {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-danger {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:active,
+    .btn-secondary:active,
+    .btn-danger:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      color: #ffffff;
+    }
+
+    body[data-theme="male"] .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-third));
+      color: #020814;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .planning-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, var(--bg-card-elevated), var(--bg-card-accent));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .progress-box {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      margin-bottom: 18px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.24);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-third), var(--accent-secondary));
+      transition: width 0.25s ease;
+    }
+
+    .task-form-box {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1.65fr 1.7fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .task-details-input {
+      width: 100%;
+      height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .task-details-input:focus {
+      border-color: var(--accent);
+      background: var(--bg-card-accent);
+    }
+
+    .priority-select-box {
+      width: 100%;
+      height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .priority-select-box:focus {
+      border-color: var(--accent);
+      background: var(--bg-card-accent);
+    }
+
+    .time-range-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(145px, 1fr));
+      gap: 8px;
+    }
+
+    .time-picker-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .time-picker-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .time-selects-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .time-selects-pair select {
+      padding: 7px 6px;
+      font-size: 0.85rem;
+      min-width: 0;
+    }
+
+    .period-toggle-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--bg-card-accent);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .period-switch-btn {
+      border: 1px solid var(--accent);
+      background: var(--bg-card);
+      color: var(--accent);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .weekly-empty-prompt {
+      background: var(--bg-card-elevated);
+      border: 1.5px dashed var(--accent);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .weekly-day-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .day-tab-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-elevated);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .day-tab-btn.active {
+      background: var(--accent);
+      color: #020814;
+      border-color: var(--accent);
+    }
+
+    .weekly-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .day-column {
+      background: linear-gradient(180deg, var(--bg-card-elevated), var(--bg-card-accent));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      min-height: 98px;
+    }
+
+    .day-column-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-empty-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .day-task-chip {
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.18);
+    }
+
+    .day-task-chip:last-child {
+      border-bottom: none;
+    }
+
+    .tasks-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .task-item-card {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border);
+      border-inline-start: 5px solid var(--prio-today);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .task-item-card[data-prio="urgent"] {
+      border-inline-start-color: var(--prio-urgent);
+    }
+
+    .task-item-card[data-prio="today"] {
+      border-inline-start-color: var(--prio-today);
+    }
+
+    .task-item-card[data-prio="later"] {
+      border-inline-start-color: var(--prio-later);
+    }
+
+    .task-item-card.completed .task-body-text {
+      text-decoration: line-through;
+      opacity: 0.62;
+    }
+
+    .task-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .badge-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .task-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .subtasks-box {
+      width: 100%;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .subtask-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 8px;
+      font-size: 0.9rem;
+    }
+
+    .quote-card {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .quote-screen {
+      min-height: 115px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 1.22rem;
+      font-weight: 700;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .quote-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .archive-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .archive-item {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 0.9rem;
+    }
+
+    .timer-layout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+      margin: 16px 0 22px;
+    }
+
+    .timer-ring-wrap {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-ring-svg {
+      width: 184px;
+      height: 184px;
+      transform: rotate(-90deg);
+    }
+
+    .timer-ring-bg {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.22);
+      stroke-width: 11;
+    }
+
+    .timer-ring-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 11;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s linear;
+    }
+
+    .timer-ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .timer-readout {
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .timer-sub-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .reminders-box {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    .reminders-form {
+      display: grid;
+      grid-template-columns: 2fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .reminders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reminder-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .settings-card-block {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .profile-editor-drawer {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .profile-editor-drawer.open {
+      display: block;
+    }
+
+    .alert-toast {
+      position: fixed;
+      bottom: 20px;
+      inset-inline-end: 20px;
+      z-index: 999;
+      max-width: 380px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card-elevated);
+      border: 1.5px solid var(--accent);
+      box-shadow: var(--shadow);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .alert-toast.show {
+      display: flex;
+    }
+
+    @media (max-width: 980px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .side-menu {
+        height: auto;
+        min-height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .side-nav-btn {
+        width: auto;
+        flex: 1 1 auto;
+        text-align: center;
+      }
+      .task-form-box,
+      .reminders-form,
+      .time-range-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-theme="male" lang="ar">
+  <!-- مسار البداية المتسلسل -->
+  <div class="onboarding-wrap" id="onboardingWrap">
+    <div class="onboarding-card">
+      <div class="onboarding-header">
+        <div class="brand-grid-icon" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <div class="brand-title" id="obBrandName">حياتي</div>
+          <div class="brand-tagline" id="obBrandTagline">My Life • 📅</div>
+        </div>
+      </div>
+
+      <div class="step-progress" id="obStepIndicator">الخطوة 1 من 4</div>
+      <h1 class="step-title" id="obStepTitle">اختر اللغة 🌐</h1>
+
+      <div id="obStep1">
+        <div class="option-grid">
+          <button type="button" class="option-btn selected" data-lang="ar" id="btnLangAr">العربية 🇸🇦</button>
+          <button type="button" class="option-btn" data-lang="en" id="btnLangEn">English 🇺🇸</button>
+        </div>
+      </div>
+
+      <div id="obStep2" style="display:none;">
+        <div class="field-group">
+          <label for="obNameInput" id="obLabelName">الاسم</label>
+          <input type="text" id="obNameInput" placeholder="اكتب اسمك..." />
+        </div>
+        <div class="field-group">
+          <label for="obGoalInput" id="obLabelGoal">الهدف الأساسي</label>
+          <input type="text" id="obGoalInput" placeholder="اكتب هدفك الأساسي..." />
+        </div>
+      </div>
+
+      <div id="obStep3" style="display:none;">
+        <div class="option-grid">
+          <button type="button" class="option-btn selected" data-theme="male" id="btnThemeMale">طابع ذكور 💙</button>
+          <button type="button" class="option-btn" data-theme="hybrid" id="btnThemeHybrid">طابع مدمج ✨</button>
+          <button type="button" class="option-btn" data-theme="female" id="btnThemeFemale">طابع إناث 🌸</button>
+        </div>
+      </div>
+
+      <div id="obStep4" style="display:none;">
+        <div class="welcome-message-box" id="obWelcomeBox"></div>
+        <button type="button" class="btn-secondary" id="obReplayBtn" style="margin-bottom:14px;">إعادة الرسالة 🔄</button>
+      </div>
+
+      <div class="step-actions">
+        <button type="button" class="btn-secondary" id="obPrevBtn" style="display:none;">السابق</button>
+        <button type="button" class="btn-primary" id="obNextBtn">التالي</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- واجهة المنصة الرئيسية -->
+  <div class="workspace-wrap" id="workspaceWrap">
+    <header class="top-bar">
+      <div class="top-brand">
+        <div class="brand-grid-icon" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <div class="brand-title" id="wsBrandName">حياتي</div>
+          <div class="brand-tagline" id="wsBrandSub">My Life • 📅</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <aside class="side-menu" aria-label="Main Menu">
+        <button type="button" class="side-nav-btn active" data-section="secDailyTasks" id="navDailyTasksBtn">مهامي اليومية ✅</button>
+        <button type="button" class="side-nav-btn" data-section="secWeeklyOrganize" id="navWeeklyOrganizeBtn">تنظيم جدولك الأسبوعي 🧩</button>
+        <button type="button" class="side-nav-btn" data-section="secWeeklySchedule" id="navWeeklyScheduleBtn">جدولك الأسبوعي 🗓️</button>
+        <button type="button" class="side-nav-btn" data-section="secMotivation" id="navMotivationBtn">تحفيز ⚡</button>
+        <button type="button" class="side-nav-btn" data-section="secTimer" id="navTimerBtn">المؤقت والمنبه ⏰</button>
+        <button type="button" class="side-nav-btn" data-section="secSettings" id="navSettingsBtn">الإعدادات ⚙️</button>
+      </aside>
+
+      <main class="main-content-col">
+        <!-- قسم المهام اليومية الحرة -->
+        <section class="section-panel active" id="secDailyTasks">
+          <div class="planning-toolbar">
+            <div>
+              <h2 class="panel-heading" id="dailyHeading">مهامي اليومية ✅</h2>
+              <p class="panel-sub" id="dailySub" style="margin-bottom:0;">قائمة مستقلة للمهام اليومية الحرة مع اختيار الساعة والدقائق وصباحاً أو مساءً.</p>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-label" id="dailyStatTotalLabel">إجمالي المهام اليومية</div>
+              <div class="stat-val" id="dailyStatTotalVal">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label" id="dailyStatDoneLabel">المكتملة</div>
+              <div class="stat-val" id="dailyStatDoneVal">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label" id="dailyStatOpenLabel">قيد التنفيذ</div>
+              <div class="stat-val" id="dailyStatOpenVal">0</div>
+            </div>
+          </div>
+
+          <div class="progress-box">
+            <div class="progress-head">
+              <span id="dailyCompletionLabel">نسبة إنجاز المهام اليومية</span>
+              <span id="dailyCompletionPct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="dailyCompletionBar"></div>
+            </div>
+          </div>
+
+          <div class="task-form-box" id="dailyTaskForm">
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="dailyTaskDetails" id="lblDailyDetails">تفاصيل المهمة</label>
+              <input type="text" id="dailyTaskDetails" class="task-details-input" placeholder="اكتب تفاصيل المهمة..." />
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <label id="lblDailyTime">الوقت (من - إلى)</label>
+              <div class="time-range-grid">
+                <div class="time-picker-box">
+                  <span class="time-picker-label" id="lblDailyFrom">من</span>
+                  <div class="time-selects-pair">
+                    <select id="dailyFromHour" aria-label="Daily From Hour"></select>
+                    <select id="dailyFromMinute" aria-label="Daily From Minute"></select>
+                  </div>
+                  <div class="period-toggle-footer">
+                    <span id="dailyFromPeriodText">صباحاً</span>
+                    <button type="button" class="period-switch-btn" id="dailyFromPeriodBtn" data-period="AM">تبديل</button>
+                  </div>
+                </div>
+
+                <div class="time-picker-box">
+                  <span class="time-picker-label" id="lblDailyTo">إلى</span>
+                  <div class="time-selects-pair">
+                    <select id="dailyToHour" aria-label="Daily To Hour"></select>
+                    <select id="dailyToMinute" aria-label="Daily To Minute"></select>
+                  </div>
+                  <div class="period-toggle-footer">
+                    <span id="dailyToPeriodText">صباحاً</span>
+                    <button type="button" class="period-switch-btn" id="dailyToPeriodBtn" data-period="AM">تبديل</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="dailyTaskPriority" id="lblDailyPriority">الأولوية</label>
+              <select id="dailyTaskPriority" class="priority-select-box">
+                <option value="" id="optDailyPrioNone">اختر الأولوية...</option>
+                <option value="urgent" id="optDailyPrioUrgent">فائقة الخطورة 🔥</option>
+                <option value="today" id="optDailyPrioToday">يجب عملها اليوم 📌</option>
+                <option value="later" id="optDailyPrioLater">يمكن تأجيلها ⏳</option>
+              </select>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button type="button" class="btn-primary" id="saveDailyTaskBtn">إضافة</button>
+              <button type="button" class="btn-secondary" id="cancelDailyEditBtn" style="display:none;">إلغاء</button>
+            </div>
+          </div>
+
+          <div class="tasks-stack" id="dailyTasksContainer"></div>
+        </section>
+
+        <!-- قسم تنظيم جدولك الأسبوعي -->
+        <section class="section-panel" id="secWeeklyOrganize">
+          <div class="planning-toolbar">
+            <div>
+              <h2 class="panel-heading" id="weeklyOrgHeading">تنظيم جدولك الأسبوعي 🧩</h2>
+              <p class="panel-sub" id="weeklyOrgSub" style="margin-bottom:0;">اختر اليوم من السبت إلى الجمعة وأضف مهامك، ثم افتح «جدولك الأسبوعي» بعد اكتمال جميع أيام الأسبوع.</p>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="stat-label" id="weeklyOrgStatTotalLabel">إجمالي المهام الأسبوعية</div>
+              <div class="stat-val" id="weeklyOrgStatTotalVal">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label" id="weeklyOrgStatDaysLabel">الأيام المكتملة</div>
+              <div class="stat-val" id="weeklyOrgStatDaysVal">0 / 7</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label" id="weeklyOrgStatDoneLabel">المكتملة</div>
+              <div class="stat-val" id="weeklyOrgStatDoneVal">0</div>
+            </div>
+          </div>
+
+          <div class="progress-box">
+            <div class="progress-head">
+              <span id="weeklyOrgCompletionLabel">نسبة اكتمال ترتيب أيام الأسبوع</span>
+              <span id="weeklyOrgCompletionPct">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="weeklyOrgCompletionBar"></div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label id="lblWeeklyDay">اختر اليوم</label>
+            <div class="weekly-day-strip" id="weeklyDayStrip"></div>
+          </div>
+
+          <div class="task-form-box" id="weeklyTaskForm">
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="weeklyTaskDetails" id="lblWeeklyDetails">تفاصيل المهمة</label>
+              <input type="text" id="weeklyTaskDetails" class="task-details-input" placeholder="اكتب تفاصيل المهمة لليوم المختار..." />
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <label id="lblWeeklyTime">الوقت (من - إلى)</label>
+              <div class="time-range-grid">
+                <div class="time-picker-box">
+                  <span class="time-picker-label" id="lblWeeklyFrom">من</span>
+                  <div class="time-selects-pair">
+                    <select id="weeklyFromHour" aria-label="Weekly From Hour"></select>
+                    <select id="weeklyFromMinute" aria-label="Weekly From Minute"></select>
+                  </div>
+                  <div class="period-toggle-footer">
+                    <span id="weeklyFromPeriodText">صباحاً</span>
+                    <button type="button" class="period-switch-btn" id="weeklyFromPeriodBtn" data-period="AM">تبديل</button>
+                  </div>
+                </div>
+
+                <div class="time-picker-box">
+                  <span class="time-picker-label" id="lblWeeklyTo">إلى</span>
+                  <div class="time-selects-pair">
+                    <select id="weeklyToHour" aria-label="Weekly To Hour"></select>
+                    <select id="weeklyToMinute" aria-label="Weekly To Minute"></select>
+                  </div>
+                  <div class="period-toggle-footer">
+                    <span id="weeklyToPeriodText">صباحاً</span>
+                    <button type="button" class="period-switch-btn" id="weeklyToPeriodBtn" data-period="AM">تبديل</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-bottom:0;">
+              <label for="weeklyTaskPriority" id="lblWeeklyPriority">الأولوية</label>
+              <select id="weeklyTaskPriority" class="priority-select-box">
+                <option value="" id="optWeeklyPrioNone">اختر الأولوية...</option>
+                <option value="urgent" id="optWeeklyPrioUrgent">فائقة الخطورة 🔥</option>
+                <option value="today" id="optWeeklyPrioToday">يجب عملها اليوم 📌</option>
+                <option value="later" id="optWeeklyPrioLater">يمكن تأجيلها ⏳</option>
+              </select>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button type="button" class="btn-primary" id="saveWeeklyTaskBtn">إضافة</button>
+              <button type="button" class="btn-secondary" id="cancelWeeklyEditBtn" style="display:none;">إلغاء</button>
+            </div>
+          </div>
+
+          <div class="tasks-stack" id="weeklyOrgTasksContainer"></div>
+        </section>
+
+        <!-- قسم جدولك الأسبوعي (يظهر فقط بعد ترتيب جميع أيام الأسبوع بشكل كامل) -->
+        <section class="section-panel" id="secWeeklySchedule">
+          <div class="planning-toolbar">
+            <div>
+              <h2 class="panel-heading" id="weeklyViewHeading">جدولك الأسبوعي 🗓️</h2>
+              <p class="panel-sub" id="weeklyViewSub" style="margin-bottom:0;">عرض مهام كل يوم من أيام الأسبوع بوضوح وترتيب.</p>
+            </div>
+          </div>
+
+          <div class="weekly-empty-prompt" id="weeklyLockedPrompt">
+            قم بتعبئة جدولك الأسبوعي أولاً لكل الأيام (السبت إلى الجمعة) ثم اطلع عليه.
+          </div>
+
+          <div class="weekly-grid" id="weeklyScheduleGrid" style="display:none;"></div>
+        </section>
+
+        <!-- قسم التحفيز -->
+        <section class="section-panel" id="secMotivation">
+          <h2 class="panel-heading" id="motHeading">تحفيز ⚡</h2>
+          <p class="panel-sub" id="motSub">عبارات متنوعة في كل دفعة، تنقل بينها بالأسهم بعد اكتمال الكتابة.</p>
+
+          <div class="quote-card">
+            <div class="quote-screen" id="quoteScreen"></div>
+            <div class="quote-footer">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn-secondary" id="btnPrevQuote">→ السابق</button>
+                <button type="button" class="btn-primary" id="btnNextQuote">التالي ←</button>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <span id="quoteCounterLabel" style="font-weight:700; color:var(--text-muted);">1 / 3</span>
+                <button type="button" class="btn-secondary" id="btnReplayQuote">إعادة 🔄</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:22px; font-size:1.05rem;" id="archiveTitle">الأرشيف 📚</h3>
+          <div class="archive-grid" id="archiveContainer"></div>
+        </section>
+
+        <!-- قسم المؤقت والمنبه -->
+        <section class="section-panel" id="secTimer">
+          <h2 class="panel-heading" id="timerHeading">المؤقت والمنبه ⏰</h2>
+          <p class="panel-sub" id="timerSub">أدخل أي مدة بالدقائق للمؤقت، واضبط منبهات متكررة تعمل كل فترة بانتظام.</p>
+
+          <div class="field-group" style="max-width:320px;">
+            <label for="customMinutesInput" id="lblMinutes">المدة بالدقائق</label>
+            <input type="number" id="customMinutesInput" min="1" max="600" value="5" />
+          </div>
+
+          <div class="timer-layout">
+            <div class="timer-ring-wrap" aria-hidden="true">
+              <svg class="timer-ring-svg" viewBox="0 0 184 184">
+                <circle class="timer-ring-bg" cx="92" cy="92" r="78"></circle>
+                <circle class="timer-ring-progress" id="timerRingCircle" cx="92" cy="92" r="78"></circle>
+              </svg>
+              <div class="timer-ring-center">
+                <div class="timer-readout" id="timerReadout">05:00</div>
+                <div class="timer-sub-label" id="timerRingStatus">جاهز</div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="button" class="btn-primary" id="startTimerBtn">بدء ▶️</button>
+              <button type="button" class="btn-secondary" id="pauseTimerBtn">إيقاف مؤقت ⏸️</button>
+              <button type="button" class="btn-secondary" id="resetTimerBtn">إعادة ضبط 🔁</button>
+              <button type="button" class="btn-danger" id="stopAlarmBtn" style="display:none;">إيقاف المنبه 🔕</button>
+            </div>
+          </div>
+
+          <div class="reminders-box">
+            <h3 style="font-size:1.05rem; margin-bottom:10px;" id="remindersHeading">جدول المنبهات والتنبيهات 🔔</h3>
+            <div class="reminders-form">
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="reminderTitleInput" id="lblReminderTitle">عنوان التنبيه</label>
+                <input type="text" id="reminderTitleInput" placeholder="مثال: مراجعة الأهداف أو شرب الماء..." />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="reminderIntervalInput" id="lblReminderInterval">يتكرر كل (دقائق)</label>
+                <input type="number" id="reminderIntervalInput" min="1" max="720" value="30" />
+              </div>
+              <button type="button" class="btn-primary" id="addReminderBtn">إضافة تنبيه</button>
+            </div>
+            <div class="reminders-list" id="remindersList"></div>
+          </div>
+        </section>
+
+        <!-- قسم الإعدادات -->
+        <section class="section-panel" id="secSettings">
+          <h2 class="panel-heading" id="setHeading">الإعدادات ⚙️</h2>
+          <p class="panel-sub" id="setSub">إدارة الملف الشخصي والهدف الأساسي، الطابع، اللغة، صوت المنبه، وإعادة ضبط البيانات.</p>
+
+          <div class="settings-card-block">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <div>
+                <h3 style="font-size:1.05rem; margin-bottom:4px;" id="profBlockTitle">الملف الشخصي والهدف الأساسي 🎯</h3>
+                <p style="font-size:0.9rem; color:var(--text-muted);" id="profSummaryText"></p>
+              </div>
+              <button type="button" class="btn-primary" id="toggleProfileEditBtn">تعديل الملف الشخصي</button>
+            </div>
+
+            <div class="profile-editor-drawer" id="profileEditorDrawer">
+              <div class="field-group" style="max-width:460px;">
+                <label for="editProfileName" id="lblEditName">الاسم</label>
+                <input type="text" id="editProfileName" />
+              </div>
+              <div class="field-group" style="max-width:460px;">
+                <label for="editProfileGoal" id="lblEditGoal">الهدف الأساسي</label>
+                <input type="text" id="editProfileGoal" />
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn-primary" id="updateProfileBtn">حفظ التعديلات</button>
+                <button type="button" class="btn-secondary" id="cancelProfileEditBtn">إلغاء</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-card-block">
+            <div class="field-group">
+              <label id="lblSetTheme">الطابع</label>
+              <div class="option-grid" style="max-width:560px; margin-bottom:0;">
+                <button type="button" class="option-btn" data-theme="male" id="setBtnMale">طابع ذكور 💙</button>
+                <button type="button" class="option-btn" data-theme="hybrid" id="setBtnHybrid">طابع مدمج ✨</button>
+                <button type="button" class="option-btn" data-theme="female" id="setBtnFemale">طابع إناث 🌸</button>
+              </div>
+            </div>
+
+            <div class="field-group" style="max-width:340px;">
+              <label for="setLangSelect" id="lblSetLang">اللغة</label>
+              <select id="setLangSelect">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+
+            <div class="field-group" style="max-width:340px;">
+              <label for="alarmSoundSelect" id="lblAlarmSound">اختيار صوت المنبه 🔊</label>
+              <select id="alarmSoundSelect">
+                <option value="siren" id="optSiren">إنذار متكرر عالٍ</option>
+                <option value="pulse" id="optPulse">نبض تنبيه سريع</option>
+                <option value="bell" id="optBell">رنين متواصل حاد</option>
+              </select>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+              <button type="button" class="btn-secondary" id="toggleTypingAudioBtn">صوت الكتابة: مفعل ⌨️</button>
+              <button type="button" class="btn-danger" id="btnFactoryReset">إعادة ضبط كاملة 🗑️</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- تنبيه منبثق -->
+  <div class="alert-toast" id="alertToast">
+    <span id="alertToastText"></span>
+    <button type="button" class="btn-secondary" id="closeToastBtn">موافق</button>
+  </div>
+
+  <script>
+    (function () {
+      const STORE_KEY = "hayati_my_life_state_v10";
+      const TWELVE_H = 12 * 60 * 60 * 1000;
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 78;
+
+      const WEEK_DAYS = [
+        { key: "sat", ar: "السبت", en: "Saturday" },
+        { key: "sun", ar: "الأحد", en: "Sunday" },
+        { key: "mon", ar: "الاثنين", en: "Monday" },
+        { key: "tue", ar: "الثلاثاء", en: "Tuesday" },
+        { key: "wed", ar: "الأربعاء", en: "Wednesday" },
+        { key: "thu", ar: "الخميس", en: "Thursday" },
+        { key: "fri", ar: "الجمعة", en: "Friday" }
+      ];
+
+      const INITIAL_STATE = {
+        lang: "ar",
+        theme: "male",
+        onboardingStep: 1,
+        onboardingDone: false,
+        userName: "",
+        userGoal: "",
+        keySound: true,
+        buttonSound: true,
+        alarmSound: "siren",
+        customMinutes: 5,
+        selectedWeekDay: "sat",
+        dailyTasks: [],
+        weeklyTasks: [],
+        reminders: [],
+        batchIndex: 0,
+        batchStart: Date.now(),
+        quoteIndex: 0,
+        archive: []
+      };
+
+      const DICT = {
+        ar: {
+          brandName: "حياتي",
+          brandSub: "My Life • 📅",
+          stepProgress: (s) => `الخطوة ${s} من 4`,
+          step1Title: "اختر اللغة 🌐",
+          step2Title: "الاسم والهدف الأساسي 🎯",
+          step3Title: "اختر الطابع 🎨",
+          step4Title: "رسالة الترحيب ✨",
+          btnPrev: "السابق",
+          btnNext: "التالي",
+          btnEnter: "دخول المنصة 🚀",
+          btnReplay: "إعادة الرسالة 🔄",
+          lblName: "الاسم",
+          phName: "اكتب اسمك...",
+          lblGoal: "الهدف الأساسي",
+          phGoal: "اكتب هدفك الأساسي...",
+          btnMale: "طابع ذكور 💙",
+          btnHybrid: "طابع مدمج ✨",
+          btnFemale: "طابع إناث 🌸",
+          errProfile: "يرجى تعبئة الاسم والهدف الأساسي أولاً.",
+          welcomeText: (name, goal) =>
+            `أهلاً بك يا ${name} في «حياتي».\nهدفك الأساسي: ${goal}.\nابدأ يومك بوضوح وانضباط، واجعل كل خطوة محسوبة.`,
+          navDaily: "مهامي اليومية ✅",
+          navWeeklyOrg: "تنظيم جدولك الأسبوعي 🧩",
+          navWeeklyView: "جدولك الأسبوعي 🗓️",
+          navMotivation: "تحفيز ⚡",
+          navTimer: "المؤقت والمنبه ⏰",
+          navSettings: "الإعدادات ⚙️",
+          dailyHeading: "مهامي اليومية ✅",
+          dailySub: "قائمة مستقلة للمهام اليومية الحرة مع اختيار الساعة والدقائق وصباحاً أو مساءً.",
+          dailyStatTotal: "إجمالي المهام اليومية",
+          dailyStatDone: "المكتملة",
+          dailyStatOpen: "قيد التنفيذ",
+          dailyCompletion: "نسبة إنجاز المهام اليومية",
+          weeklyOrgHeading: "تنظيم جدولك الأسبوعي 🧩",
+          weeklyOrgSub: "اختر اليوم من السبت إلى الجمعة وأضف مهامك، ثم افتح «جدولك الأسبوعي» بعد اكتمال جميع أيام الأسبوع.",
+          weeklyOrgStatTotal: "إجمالي المهام الأسبوعية",
+          weeklyOrgStatDays: "الأيام المكتملة",
+          weeklyOrgStatDone: "المكتملة",
+          weeklyOrgCompletion: "نسبة اكتمال ترتيب أيام الأسبوع",
+          weeklyViewHeading: "جدولك الأسبوعي 🗓️",
+          weeklyViewSub: "عرض مهام كل يوم من أيام الأسبوع بوضوح وترتيب.",
+          weeklyLockedNotice: "قم بتعبئة جدولك الأسبوعي أولاً لكل الأيام (السبت إلى الجمعة) ثم اطلع عليه.",
+          lblWeeklyDay: "اختر اليوم",
+          lblTaskDetails: "تفاصيل المهمة",
+          phDailyDetails: "اكتب تفاصيل المهمة...",
+          phWeeklyDetails: "اكتب تفاصيل المهمة لليوم المختار...",
+          lblTaskTime: "الوقت (من - إلى)",
+          lblFromTime: "من",
+          lblToTime: "إلى",
+          amLabel: "صباحاً",
+          pmLabel: "مساءً",
+          switchPeriodBtn: "تبديل",
+          lblTaskPriority: "الأولوية",
+          optPrioNone: "اختر الأولوية...",
+          optPrioUrgent: "فائقة الخطورة 🔥",
+          optPrioToday: "يجب عملها اليوم 📌",
+          optPrioLater: "يمكن تأجيلها ⏳",
+          btnAddTask: "إضافة",
+          btnSaveEdit: "حفظ التعديل",
+          btnCancel: "إلغاء",
+          errTaskFields: "أكمل تفاصيل المهمة واختيار الأولوية أولاً.",
+          emptyDailyTasks: "لا توجد مهام يومية حرة بعد. أضف مهمتك الأولى لتبدأ.",
+          emptyWeeklyOrgTasks: "لا توجد مهام أسبوعية مضافة بعد. ابدأ بإضافة مهام الأيام.",
+          emptyDayTasks: "لا توجد مهام لهذا اليوم.",
+          btnDone: "إنجاز",
+          btnUndo: "تراجع",
+          btnEdit: "تعديل",
+          btnDelete: "حذف",
+          phSubtask: "مهمة فرعية ثم Enter...",
+          motHeading: "تحفيز ⚡",
+          motSub: "عبارات متنوعة في كل دفعة، تنقل بينها بالأسهم بعد اكتمال الكتابة.",
+          btnPrevQuote: "→ السابق",
+          btnNextQuote: "التالي ←",
+          btnReplayQuote: "إعادة 🔄",
+          archiveTitle: "الأرشيف 📚",
+          waitNextBatch: (rem) => `الدفعة الجديدة بعد ${rem}. التزم بوقتك الحالي حتى تكتمل 12 ساعة.`,
+          timerHeading: "المؤقت والمنبه ⏰",
+          timerSub: "أدخل أي مدة بالدقائق للمؤقت، واضبط منبهات متكررة تعمل كل فترة بانتظام.",
+          lblMinutes: "المدة بالدقائق",
+          timerReady: "جاهز",
+          timerRunning: "جاري العد",
+          timerPaused: "متوقف مؤقتاً",
+          timerRinging: "انتهى الوقت!",
+          btnStart: "بدء ▶️",
+          btnPause: "إيقاف مؤقت ⏸️",
+          btnResetTimer: "إعادة ضبط 🔁",
+          btnStopAlarm: "إيقاف المنبه 🔕",
+          alarmDoneMsg: "انتهى الوقت! المنبه يعمل الآن حتى تقوم بإيقافه.",
+          remindersHeading: "جدول المنبهات والتنبيهات 🔔",
+          lblReminderTitle: "عنوان التنبيه",
+          phReminderTitle: "مثال: مراجعة الأهداف أو شرب الماء...",
+          lblReminderInterval: "يتكرر كل (دقائق)",
+          btnAddReminder: "إضافة تنبيه",
+          reminderEveryText: (m) => `كل ${m} دقيقة`,
+          reminderTriggeredMsg: (title) => `تنبيه مجدول: ${title}`,
+          setHeading: "الإعدادات ⚙️",
+          setSub: "إدارة الملف الشخصي والهدف الأساسي، الطابع، اللغة، صوت المنبه، وإعادة ضبط البيانات.",
+          profBlockTitle: "الملف الشخصي والهدف الأساسي 🎯",
+          profSummary: (name, goal) => `${name || "—"} • ${goal || "—"}`,
+          btnEditProfile: "تعديل الملف الشخصي",
+          btnUpdateProfile: "حفظ التعديلات",
+          profileUpdatedMsg: "تم حفظ تعديلات الملف والهدف.",
+          lblSetTheme: "الطابع",
+          lblSetLang: "اللغة",
+          lblAlarmSound: "اختيار صوت المنبه 🔊",
+          optSiren: "إنذار متكرر عالٍ",
+          optPulse: "نبض تنبيه سريع",
+          optBell: "رنين متواصل حاد",
+          soundOn: "صوت الكتابة: مفعل ⌨️",
+          soundOff: "صوت الكتابة: متوقف 🔇",
+          btnFactoryReset: "إعادة ضبط كاملة 🗑️",
+          btnOk: "موافق"
+        },
+        en: {
+          brandName: "My Life",
+          brandSub: "My Life • 📅",
+          stepProgress: (s) => `Step ${s} of 4`,
+          step1Title: "Choose Language 🌐",
+          step2Title: "Name & Core Goal 🎯",
+          step3Title: "Choose Theme 🎨",
+          step4Title: "Welcome Message ✨",
+          btnPrev: "Back",
+          btnNext: "Next",
+          btnEnter: "Enter Workspace 🚀",
+          btnReplay: "Replay Message 🔄",
+          lblName: "Name",
+          phName: "Enter your name...",
+          lblGoal: "Core Goal",
+          phGoal: "Enter your core goal...",
+          btnMale: "Male Theme 💙",
+          btnHybrid: "Blended Theme ✨",
+          btnFemale: "Female Theme 🌸",
+          errProfile: "Please enter both your name and core goal first.",
+          welcomeText: (name, goal) =>
+            `Welcome, ${name} to My Life.\nYour core goal: ${goal}.\nMove with clarity and discipline, and make every step count.`,
+          navDaily: "Daily Tasks ✅",
+          navWeeklyOrg: "Organize Weekly Schedule 🧩",
+          navWeeklyView: "Your Weekly Schedule 🗓️",
+          navMotivation: "Motivation ⚡",
+          navTimer: "Timer & Alarm ⏰",
+          navSettings: "Settings ⚙️",
+          dailyHeading: "Daily Tasks ✅",
+          dailySub: "Independent list for free daily tasks with hour, minute, and AM/PM.",
+          dailyStatTotal: "Total Daily Tasks",
+          dailyStatDone: "Completed",
+          dailyStatOpen: "In Progress",
+          dailyCompletion: "Daily Tasks Completion",
+          weeklyOrgHeading: "Organize Weekly Schedule 🧩",
+          weeklyOrgSub: "Select a day from Saturday to Friday and add tasks, then open Your Weekly Schedule once all days are populated.",
+          weeklyOrgStatTotal: "Total Weekly Tasks",
+          weeklyOrgStatDays: "Completed Days",
+          weeklyOrgStatDone: "Completed",
+          weeklyOrgCompletion: "Weekly Days Completion",
+          weeklyViewHeading: "Your Weekly Schedule 🗓️",
+          weeklyViewSub: "View tasks grouped clearly under each day of the week.",
+          weeklyLockedNotice: "Fill out your weekly schedule first across all days (Saturday to Friday) before viewing it.",
+          lblWeeklyDay: "Select Day",
+          lblTaskDetails: "Task Details",
+          phDailyDetails: "Write task details...",
+          phWeeklyDetails: "Write task details for the selected day...",
+          lblTaskTime: "Time (From - To)",
+          lblFromTime: "From",
+          lblToTime: "To",
+          amLabel: "AM",
+          pmLabel: "PM",
+          switchPeriodBtn: "Switch",
+          lblTaskPriority: "Priority",
+          optPrioNone: "Select priority...",
+          optPrioUrgent: "Urgent 🔥",
+          optPrioToday: "Do Today 📌",
+          optPrioLater: "Can Delay ⏳",
+          btnAddTask: "Add",
+          btnSaveEdit: "Save Edit",
+          btnCancel: "Cancel",
+          errTaskFields: "Complete task details and priority first.",
+          emptyDailyTasks: "No daily tasks yet. Add your first task to begin.",
+          emptyWeeklyOrgTasks: "No weekly tasks added yet. Start adding tasks for your days.",
+          emptyDayTasks: "No tasks on this day.",
+          btnDone: "Done",
+          btnUndo: "Undo",
+          btnEdit: "Edit",
+          btnDelete: "Delete",
+          phSubtask: "Subtask then Enter...",
+          motHeading: "Motivation ⚡",
+          motSub: "Varied quotes per batch; navigate with arrows after typing finishes.",
+          btnPrevQuote: "← Previous",
+          btnNextQuote: "Next →",
+          btnReplayQuote: "Replay 🔄",
+          archiveTitle: "Archive 📚",
+          waitNextBatch: (rem) => `Next batch in ${rem}. Stay focused until the 12-hour cycle finishes.`,
+          timerHeading: "Timer & Alarm ⏰",
+          timerSub: "Enter any duration in minutes and set repeating alerts that run periodically.",
+          lblMinutes: "Duration (Minutes)",
+          timerReady: "Ready",
+          timerRunning: "Running",
+          timerPaused: "Paused",
+          timerRinging: "Time Up!",
+          btnStart: "Start ▶️",
+          btnPause: "Pause ⏸️",
+          btnResetTimer: "Reset 🔁",
+          btnStopAlarm: "Stop Alarm 🔕",
+          alarmDoneMsg: "Time is up! Alarm is ringing until you stop it.",
+          remindersHeading: "Alarms & Periodic Reminders 🔔",
+          lblReminderTitle: "Reminder Title",
+          phReminderTitle: "Example: Review goals or drink water...",
+          lblReminderInterval: "Repeat Every (Minutes)",
+          btnAddReminder: "Add Reminder",
+          reminderEveryText: (m) => `Every ${m} min`,
+          reminderTriggeredMsg: (title) => `Scheduled Reminder: ${title}`,
+          setHeading: "Settings ⚙️",
+          setSub: "Manage profile and core goal, theme, language, alarm sound, and reset data.",
+          profBlockTitle: "Profile & Core Goal 🎯",
+          profSummary: (name, goal) => `${name || "—"} • ${goal || "—"}`,
+          btnEditProfile: "Edit Profile",
+          btnUpdateProfile: "Save Changes",
+          profileUpdatedMsg: "Profile and goal updated.",
+          lblSetTheme: "Theme",
+          lblSetLang: "Language",
+          lblAlarmSound: "Select Alarm Sound 🔊",
+          optSiren: "Loud Repeating Alert",
+          optPulse: "Fast Alert Pulse",
+          optBell: "Sharp Continuous Bell",
+          soundOn: "Typing Sound: On ⌨️",
+          soundOff: "Typing Sound: Off 🔇",
+          btnFactoryReset: "Full Reset 🗑️",
+          btnOk: "OK"
+        }
+      };
+
+      const QUOTES = {
+        motivation: [
+          {
+            ar: "ابدأ بالخطوة الأكثر حسماً بينما تركيزك في ذروته، فالبداية القوية تختصر الطريق.",
+            en: "Start with the most decisive step while your focus is peak; a strong start shortens the road."
+          },
+          {
+            ar: "إما أن تنتصر أو مت وأنت تحاول.",
+            en: "Either win or die trying."
+          },
+          {
+            ar: "لا تنتظر الإلهام ليبدأ؛ الحركة الصادقة هي التي تفتح الباب وتبقيك مستمراً.",
+            en: "Don't wait for inspiration to start; honest motion opens the door and keeps you going."
+          },
+          {
+            ar: "مستقبلك يعتمد على نفسك.",
+            en: "Your future depends on yourself."
+          },
+          {
+            ar: "كل مهمة تنهيها اليوم تثبت لنفسك أن قرارك أقوى من ترددك.",
+            en: "Every task you finish today proves your resolve is stronger than your hesitation."
+          },
+          {
+            ar: "الوضوح يصنع السرعة؛ حدد خطوتك التالية بدقة وابدأ فوراً.",
+            en: "Clarity creates speed; define your exact next step and begin now."
+          },
+          {
+            ar: "الثبات اليومي البسيط يتفوق على الاندفاع المؤقت الذي ينقطع سريعاً.",
+            en: "Simple daily consistency beats temporary bursts that fade fast."
+          }
+        ],
+        daily: [
+          {
+            ar: "من أحسن ترتيب يومه، عاش يومه بهدوء وأغلق ليله براحة بال.",
+            en: "Whoever organizes their day well lives it calmly and closes the night in peace."
+          },
+          {
+            ar: "أنت ضد أنت.",
+            en: "You versus you."
+          },
+          {
+            ar: "احفظ وقتك من التشتت العشوائي، فالدقائق الضائعة لا تعود.",
+            en: "Guard your time from random distraction; lost minutes never return."
+          },
+          {
+            ar: "حدد ساعة البداية وساعة النهاية لكل مهمة حتى لا يتمدد العمل بلا حدود.",
+            en: "Set start and end hours for each task so work stays bounded and sharp."
+          },
+          {
+            ar: "راجع إنجازك نهاية اليوم بإنصاف ووضوح لتبني غداً أفضل.",
+            en: "Review your daily progress fairly and clearly to build a better tomorrow."
+          },
+          {
+            ar: "التركيز على مهمة واحدة الآن أفضل من تشتيت الذهن في عشر مهام.",
+            en: "Focusing on one task now beats scattering your mind across ten."
+          }
+        ],
+        discipline: [
+          {
+            ar: "يومك لا ينتظر مزاجك؛ إما أن تقوده بحزم أو يجرّك التسويف إلى الخلف.",
+            en: "Your day doesn't wait for your mood; either lead it firmly or let procrastination pull you back."
+          },
+          {
+            ar: "لا أحد قادم لمساعدتك؛ إما أن تحاول أو تمت جباناً.",
+            en: "No one is coming to save you; either try or die a coward."
+          },
+          {
+            ar: "الأعذار مريحة لحظة قولها، لكن ثمنها في نهاية اليوم ثقيل ومؤلم.",
+            en: "Excuses feel comfortable when spoken, yet their cost at day's end is heavy and painful."
+          },
+          {
+            ar: "مت وأنت تحاول ولا تبقَ حياً جباناً.",
+            en: "Die trying and do not stay alive as a coward."
+          },
+          {
+            ar: "من يؤجل عمل اليوم إلى الغد، يراكم الضغط على نفسه ويهدر فرصته.",
+            en: "Whoever delays today's work to tomorrow piles pressure onto themselves and wastes their chance."
+          },
+          {
+            ar: "النتيجة الواضحة هي التي تتكلم؛ التزم بالعمل دون ضجيج أو تبرير.",
+            en: "Clear results speak for themselves; stay committed without noise or excuses."
+          },
+          {
+            ar: "الانضباط اختيار يومي؛ إما أن تدفع ثمنه الآن أو تدفع ثمن التقصير لاحقاً.",
+            en: "Discipline is a daily choice; either pay its price now or pay the cost of falling behind later."
+          }
+        ]
+      };
+
+      let state = loadState();
+      let audioCtx = null;
+      let alarmTimerId = null;
+      let typeRunId = 0;
+      let editingDailyId = null;
+      let editingWeeklyId = null;
+
+      let totalTimerSeconds = (Number(state.customMinutes) || 5) * 60;
+      let secondsLeft = totalTimerSeconds;
+      let countdownId = null;
+      let timerPhase = "ready";
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return { ...INITIAL_STATE };
+          return { ...INITIAL_STATE, ...JSON.parse(raw) };
+        } catch (err) {
+          return { ...INITIAL_STATE };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        } catch (err) {}
+      }
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AudioCtor = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtor) audioCtx = new AudioCtor();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+      }
+
+      function playButtonClickSound(pitchBoost = 0) {
+        if (!state.buttonSound) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        try {
+          const t = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(760 + pitchBoost, t);
+          osc.frequency.exponentialRampToValueAtTime(1020 + pitchBoost, t + 0.06);
+          gain.gain.setValueAtTime(0.11, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + 0.075);
+        } catch (e) {}
+      }
+
+      document.addEventListener("click", (e) => {
+        if (e.target.closest("button, select")) {
+          playButtonClickSound(0);
+        }
+      });
+
+      document.addEventListener("change", (e) => {
+        if (e.target.closest("select")) {
+          playButtonClickSound(140);
+        }
+      });
+
+      function playTypeSound() {
+        if (!state.keySound) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        try {
+          const t = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(560 + (typeRunId % 3) * 45, t);
+          gain.gain.setValueAtTime(0.04, t);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.032);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + 0.035);
+        } catch (e) {}
+      }
+
+      function playStrongAlarmPattern() {
+        ensureAudio();
+        if (!audioCtx) return;
+        try {
+          const t = audioCtx.currentTime;
+          const mode = state.alarmSound || "siren";
+
+          if (mode === "siren") {
+            [0, 0.22, 0.44].forEach((offset, idx) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = "sawtooth";
+              osc.frequency.setValueAtTime(idx % 2 === 0 ? 960 : 1240, t + offset);
+              gain.gain.setValueAtTime(0.24, t + offset);
+              gain.gain.exponentialRampToValueAtTime(0.002, t + offset + 0.19);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(t + offset);
+              osc.stop(t + offset + 0.2);
+            });
+          } else if (mode === "pulse") {
+            [0, 0.15, 0.3, 0.45, 0.6].forEach((offset) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = "square";
+              osc.frequency.setValueAtTime(1080, t + offset);
+              gain.gain.setValueAtTime(0.2, t + offset);
+              gain.gain.exponentialRampToValueAtTime(0.002, t + offset + 0.11);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(t + offset);
+              osc.stop(t + offset + 0.12);
+            });
+          } else {
+            [0, 0.28].forEach((offset) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(1320, t + offset);
+              gain.gain.setValueAtTime(0.26, t + offset);
+              gain.gain.exponentialRampToValueAtTime(0.002, t + offset + 0.24);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(t + offset);
+              osc.stop(t + offset + 0.25);
+            });
+          }
+        } catch (e) {}
+      }
+
+      function typeContinuous(el, text, speed = 25) {
+        typeRunId += 1;
+        const currentRun = typeRunId;
+        el.textContent = "";
+        let i = 0;
+
+        function nextChar() {
+          if (currentRun !== typeRunId) return;
+          if (i < text.length) {
+            const ch = text[i];
+            el.textContent += ch;
+            if (ch !== " " && ch !== "\n") {
+              playTypeSound();
+            }
+            i += 1;
+            setTimeout(nextChar, ch === "\n" ? speed * 2 : speed);
+          }
+        }
+        nextChar();
+      }
+function showToast(msg) {
+        const toast = document.getElementById("alertToast");
+        document.getElementById("alertToastText").textContent = msg;
+        toast.classList.add("show");
+      }
+
+      document.getElementById("closeToastBtn").addEventListener("click", () => {
+        document.getElementById("alertToast").classList.remove("show");
+      });
+
+      function periodText(period) {
+        const d = DICT[state.lang] || DICT.ar;
+        return period === "PM" ? d.pmLabel : d.amLabel;
+      }
+
+      function populateHourMinuteSelects() {
+        ["dailyFromHour", "dailyToHour", "weeklyFromHour", "weeklyToHour"].forEach((id, idx) => {
+          const sel = document.getElementById(id);
+          const defaultVal = idx % 2 === 0 ? "1" : "2";
+          const prev = sel.value || defaultVal;
+          sel.innerHTML = "";
+          for (let h = 1; h <= 12; h++) {
+            const opt = document.createElement("option");
+            opt.value = String(h);
+            opt.textContent = String(h);
+            sel.appendChild(opt);
+          }
+          sel.value = prev;
+        });
+
+        ["dailyFromMinute", "dailyToMinute", "weeklyFromMinute", "weeklyToMinute"].forEach((id) => {
+          const sel = document.getElementById(id);
+          const prev = sel.value || "00";
+          sel.innerHTML = "";
+          for (let m = 0; m < 60; m++) {
+            const mm = String(m).padStart(2, "0");
+            const opt = document.createElement("option");
+            opt.value = mm;
+            opt.textContent = mm;
+            sel.appendChild(opt);
+          }
+          sel.value = prev;
+        });
+      }
+
+      function syncPeriodLabels() {
+        const d = DICT[state.lang] || DICT.ar;
+        ["dailyFrom", "dailyTo", "weeklyFrom", "weeklyTo"].forEach((prefix) => {
+          const btn = document.getElementById(`${prefix}PeriodBtn`);
+          const p = btn.dataset.period || "AM";
+          document.getElementById(`${prefix}PeriodText`).textContent = periodText(p);
+          btn.textContent = d.switchPeriodBtn;
+        });
+      }
+
+      ["dailyFrom", "dailyTo", "weeklyFrom", "weeklyTo"].forEach((prefix) => {
+        document.getElementById(`${prefix}PeriodBtn`).addEventListener("click", () => {
+          const btn = document.getElementById(`${prefix}PeriodBtn`);
+          btn.dataset.period = btn.dataset.period === "PM" ? "AM" : "PM";
+          syncPeriodLabels();
+        });
+      });
+
+      function formatSelectedClock(prefix) {
+        const h = Number(document.getElementById(`${prefix}Hour`).value || 1);
+        const mm = document.getElementById(`${prefix}Minute`).value || "00";
+        const period = document.getElementById(`${prefix}PeriodBtn`).dataset.period || "AM";
+        return `${h}:${mm} ${periodText(period)}`;
+      }
+
+      function renderWeeklyDayStrip() {
+        const strip = document.getElementById("weeklyDayStrip");
+        strip.innerHTML = "";
+        WEEK_DAYS.forEach((day) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "day-tab-btn" + (state.selectedWeekDay === day.key ? " active" : "");
+          btn.textContent = day[state.lang] || day.ar;
+          btn.addEventListener("click", () => {
+            state.selectedWeekDay = day.key;
+            saveState();
+            renderWeeklyDayStrip();
+          });
+          strip.appendChild(btn);
+        });
+      }
+function getWeeklyCompletedDaysCount() {
+        const daySet = new Set(
+          (state.weeklyTasks || []).map((t) => t.day).filter(Boolean)
+        );
+        return daySet.size;
+      }
+
+      function isWeeklyScheduleComplete() {
+        return getWeeklyCompletedDaysCount() === WEEK_DAYS.length;
+      }
+
+      function getPriorityLabel(prio) {
+        const d = DICT[state.lang] || DICT.ar;
+        if (prio === "urgent") return d.optPrioUrgent;
+        if (prio === "today") return d.optPrioToday;
+        if (prio === "later") return d.optPrioLater;
+        return d.optPrioToday;
+      }
+
+      function calcCompletionPct(tasks) {
+        if (!tasks || !tasks.length) return 0;
+        const doneCount = tasks.filter((t) => t.completed).length;
+        return Math.round((doneCount / tasks.length) * 100);
+      }
+
+      function updateDailyStats() {
+        const d = DICT[state.lang] || DICT.ar;
+        const tasks = state.dailyTasks || [];
+        const total = tasks.length;
+        const done = tasks.filter((t) => t.completed).length;
+        const open = Math.max(0, total - done);
+        const pct = calcCompletionPct(tasks);
+
+        document.getElementById("dailyStatTotalLabel").textContent = d.dailyStatTotal;
+        document.getElementById("dailyStatDoneLabel").textContent = d.dailyStatDone;
+        document.getElementById("dailyStatOpenLabel").textContent = d.dailyStatOpen;
+        document.getElementById("dailyCompletionLabel").textContent = d.dailyCompletion;
+
+        document.getElementById("dailyStatTotalVal").textContent = String(total);
+        document.getElementById("dailyStatDoneVal").textContent = String(done);
+        document.getElementById("dailyStatOpenVal").textContent = String(open);
+        document.getElementById("dailyCompletionPct").textContent = `${pct}%`;
+        document.getElementById("dailyCompletionBar").style.width = `${pct}%`;
+      }
+
+      function updateWeeklyOrgStats() {
+        const d = DICT[state.lang] || DICT.ar;
+        const tasks = state.weeklyTasks || [];
+        const completedDays = getWeeklyCompletedDaysCount();
+        const doneCount = tasks.filter((t) => t.completed).length;
+        const daysPct = Math.round((completedDays / WEEK_DAYS.length) * 100);
+
+        document.getElementById("weeklyOrgStatTotalLabel").textContent = d.weeklyOrgStatTotal;
+        document.getElementById("weeklyOrgStatDaysLabel").textContent = d.weeklyOrgStatDays;
+        document.getElementById("weeklyOrgStatDoneLabel").textContent = d.weeklyOrgStatDone;
+        document.getElementById("weeklyOrgCompletionLabel").textContent = d.weeklyOrgCompletion;
+
+        document.getElementById("weeklyOrgStatTotalVal").textContent = String(tasks.length);
+        document.getElementById("weeklyOrgStatDaysVal").textContent = `${completedDays} / ${WEEK_DAYS.length}`;
+        document.getElementById("weeklyOrgStatDoneVal").textContent = String(doneCount);
+        document.getElementById("weeklyOrgCompletionPct").textContent = `${daysPct}%`;
+        document.getElementById("weeklyOrgCompletionBar").style.width = `${daysPct}%`;
+      }
+
+      function createTaskCardElement(task, scope) {
+        const d = DICT[state.lang] || DICT.ar;
+        const card = document.createElement("div");
+        card.className = "task-item-card" + (task.completed ? " completed" : "");
+        card.dataset.prio = task.priority || "today";
+
+        const leftCol = document.createElement("div");
+        leftCol.style.flex = "1 1 260px";
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "task-body-text";
+        titleEl.style.fontWeight = "800";
+        titleEl.style.fontSize = "1rem";
+        titleEl.textContent = task.details;
+        leftCol.appendChild(titleEl);
+
+        const badges = document.createElement("div");
+        badges.className = "task-badges";
+
+        if (scope === "weekly" && task.day) {
+          const dayObj = WEEK_DAYS.find((wd) => wd.key === task.day);
+          const dayPill = document.createElement("span");
+          dayPill.className = "badge-pill";
+          dayPill.textContent = dayObj ? (dayObj[state.lang] || dayObj.ar) : task.day;
+          badges.appendChild(dayPill);
+        }
+
+        const timePill = document.createElement("span");
+        timePill.className = "badge-pill";
+        timePill.textContent = `🕒 ${task.fromTime} - ${task.toTime}`;
+        badges.appendChild(timePill);
+
+        const prioPill = document.createElement("span");
+        prioPill.className = "badge-pill";
+        prioPill.textContent = getPriorityLabel(task.priority);
+        badges.appendChild(prioPill);
+
+        leftCol.appendChild(badges);
+
+        const subBox = document.createElement("div");
+        subBox.className = "subtasks-box";
+
+        const subtasks = Array.isArray(task.subtasks) ? task.subtasks : [];
+        subtasks.forEach((st) => {
+          const row = document.createElement("div");
+          row.className = "subtask-row";
+
+          const labelWrap = document.createElement("label");
+          labelWrap.style.display = "flex";
+          labelWrap.style.alignItems = "center";
+          labelWrap.style.gap = "8px";
+          labelWrap.style.cursor = "pointer";
+          labelWrap.style.margin = "0";
+
+          const chk = document.createElement("input");
+          chk.type = "checkbox";
+          chk.checked = Boolean(st.done);
+          chk.addEventListener("change", () => {
+            st.done = chk.checked;
+            saveState();
+            renderAllTasks();
+          });
+
+          const span = document.createElement("span");
+          span.textContent = st.title;
+          if (st.done) {
+            span.style.textDecoration = "line-through";
+            span.style.opacity = "0.65";
+          }
+
+          labelWrap.appendChild(chk);
+          labelWrap.appendChild(span);
+
+          const delSubBtn = document.createElement("button");
+          delSubBtn.type = "button";
+          delSubBtn.className = "btn-danger";
+          delSubBtn.style.padding = "4px 9px";
+          delSubBtn.style.fontSize = "0.78rem";
+          delSubBtn.textContent = d.btnDelete;
+          delSubBtn.addEventListener("click", () => {
+            task.subtasks = task.subtasks.filter((item) => item.id !== st.id);
+            saveState();
+            renderAllTasks();
+          });
+
+          row.appendChild(labelWrap);
+          row.appendChild(delSubBtn);
+          subBox.appendChild(row);
+        });
+
+        const subInput = document.createElement("input");
+        subInput.type = "text";
+        subInput.placeholder = d.phSubtask;
+        subInput.style.marginTop = "6px";
+        subInput.style.padding = "8px 12px";
+        subInput.style.fontSize = "0.86rem";
+        subInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const val = subInput.value.trim();
+            if (!val) return;
+            if (!Array.isArray(task.subtasks)) task.subtasks = [];
+            task.subtasks.push({
+              id: "sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+              title: val,
+              done: false
+            });
+            subInput.value = "";
+            saveState();
+            renderAllTasks();
+          }
+        });
+        subBox.appendChild(subInput);
+        leftCol.appendChild(subBox);
+
+        const btnsCol = document.createElement("div");
+        btnsCol.className = "task-btns";
+
+        const doneBtn = document.createElement("button");
+        doneBtn.type = "button";
+        doneBtn.className = "btn-primary";
+        doneBtn.textContent = task.completed ? d.btnUndo : d.btnDone;
+        doneBtn.addEventListener("click", () => {
+          task.completed = !task.completed;
+          saveState();
+          renderAllTasks();
+        });
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn-secondary";
+        editBtn.textContent = d.btnEdit;
+        editBtn.addEventListener("click", () => {
+          if (scope === "daily") {
+            startEditDailyTask(task);
+          } else {
+            startEditWeeklyTask(task);
+          }
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-danger";
+        delBtn.textContent = d.btnDelete;
+        delBtn.addEventListener("click", () => {
+          if (scope === "daily") {
+            state.dailyTasks = state.dailyTasks.filter((t) => t.id !== task.id);
+            if (editingDailyId === task.id) cancelDailyEdit();
+          } else {
+            state.weeklyTasks = state.weeklyTasks.filter((t) => t.id !== task.id);
+            if (editingWeeklyId === task.id) cancelWeeklyEdit();
+          }
+          saveState();
+          renderAllTasks();
+        });
+
+        btnsCol.appendChild(doneBtn);
+        btnsCol.appendChild(editBtn);
+        btnsCol.appendChild(delBtn);
+
+        card.appendChild(leftCol);
+        card.appendChild(btnsCol);
+        return card;
+      }
+
+      function parseClockToForm(clockStr, prefix) {
+        const match = String(clockStr || "").trim().match(/^(\d{1,2}):(\d{2})\s*(.*)$/);
+        if (match) {
+          const h = Math.min(12, Math.max(1, Number(match[1]) || 1));
+          const mm = match[2].padStart(2, "0");
+          const suffix = match[3].trim();
+          const isPm = suffix === "مساءً" || suffix.toUpperCase() === "PM";
+          document.getElementById(`${prefix}Hour`).value = String(h);
+          document.getElementById(`${prefix}Minute`).value = mm;
+          document.getElementById(`${prefix}PeriodBtn`).dataset.period = isPm ? "PM" : "AM";
+          syncPeriodLabels();
+        }
+      }
+
+      function startEditDailyTask(task) {
+        const d = DICT[state.lang] || DICT.ar;
+        editingDailyId = task.id;
+        document.getElementById("dailyTaskDetails").value = task.details;
+        document.getElementById("dailyTaskPriority").value = task.priority || "today";
+        parseClockToForm(task.fromTime, "dailyFrom");
+        parseClockToForm(task.toTime, "dailyTo");
+        document.getElementById("saveDailyTaskBtn").textContent = d.btnSaveEdit;
+        document.getElementById("cancelDailyEditBtn").style.display = "inline-block";
+        document.getElementById("dailyTaskDetails").focus();
+      }
+
+      function cancelDailyEdit() {
+        const d = DICT[state.lang] || DICT.ar;
+        editingDailyId = null;
+        document.getElementById("dailyTaskDetails").value = "";
+        document.getElementById("dailyTaskPriority").value = "";
+        document.getElementById("saveDailyTaskBtn").textContent = d.btnAddTask;
+        document.getElementById("cancelDailyEditBtn").style.display = "none";
+      }
+
+      document.getElementById("cancelDailyEditBtn").addEventListener("click", cancelDailyEdit);
+
+      document.getElementById("saveDailyTaskBtn").addEventListener("click", () => {
+        const d = DICT[state.lang] || DICT.ar;
+        const details = document.getElementById("dailyTaskDetails").value.trim();
+        const priority = document.getElementById("dailyTaskPriority").value;
+        const fromTime = formatSelectedClock("dailyFrom");
+        const toTime = formatSelectedClock("dailyTo");
+
+        if (!details || !priority) {
+          showToast(d.errTaskFields);
+          return;
+        }
+
+        if (editingDailyId) {
+          const target = state.dailyTasks.find((t) => t.id === editingDailyId);
+          if (target) {
+            target.details = details;
+            target.priority = priority;
+            target.fromTime = fromTime;
+            target.toTime = toTime;
+          }
+          cancelDailyEdit();
+        } else {
+          state.dailyTasks.unshift({
+            id: "daily_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            details,
+            priority,
+            fromTime,
+            toTime,
+            completed: false,
+            subtasks: []
+          });
+          document.getElementById("dailyTaskDetails").value = "";
+          document.getElementById("dailyTaskPriority").value = "";
+        }
+
+        saveState();
+        renderAllTasks();
+      });
+
+      function startEditWeeklyTask(task) {
+        const d = DICT[state.lang] || DICT.ar;
+        editingWeeklyId = task.id;
+        if (task.day) {
+          state.selectedWeekDay = task.day;
+          renderWeeklyDayStrip();
+        }
+        document.getElementById("weeklyTaskDetails").value = task.details;
+        document.getElementById("weeklyTaskPriority").value = task.priority || "today";
+        parseClockToForm(task.fromTime, "weeklyFrom");
+        parseClockToForm(task.toTime, "weeklyTo");
+        document.getElementById("saveWeeklyTaskBtn").textContent = d.btnSaveEdit;
+        document.getElementById("cancelWeeklyEditBtn").style.display = "inline-block";
+        document.getElementById("weeklyTaskDetails").focus();
+      }
+
+      function cancelWeeklyEdit() {
+        const d = DICT[state.lang] || DICT.ar;
+        editingWeeklyId = null;
+        document.getElementById("weeklyTaskDetails").value = "";
+        document.getElementById("weeklyTaskPriority").value = "";
+        document.getElementById("saveWeeklyTaskBtn").textContent = d.btnAddTask;
+        document.getElementById("cancelWeeklyEditBtn").style.display = "none";
+      }
+
+      document.getElementById("cancelWeeklyEditBtn").addEventListener("click", cancelWeeklyEdit);
+
+      document.getElementById("saveWeeklyTaskBtn").addEventListener("click", () => {
+        const d = DICT[state.lang] || DICT.ar;
+        const details = document.getElementById("weeklyTaskDetails").value.trim();
+        const priority = document.getElementById("weeklyTaskPriority").value;
+        const fromTime = formatSelectedClock("weeklyFrom");
+        const toTime = formatSelectedClock("weeklyTo");
+        const day = state.selectedWeekDay || "sat";
+
+        if (!details || !priority) {
+          showToast(d.errTaskFields);
+          return;
+        }
+
+        if (editingWeeklyId) {
+          const target = state.weeklyTasks.find((t) => t.id === editingWeeklyId);
+          if (target) {
+            target.details = details;
+            target.priority = priority;
+            target.fromTime = fromTime;
+            target.toTime = toTime;
+            target.day = day;
+          }
+          cancelWeeklyEdit();
+        } else {
+          state.weeklyTasks.unshift({
+            id: "week_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            day,
+            details,
+            priority,
+            fromTime,
+            toTime,
+            completed: false,
+            subtasks: []
+          });
+          document.getElementById("weeklyTaskDetails").value = "";
+          document.getElementById("weeklyTaskPriority").value = "";
+        }
+
+        saveState();
+        renderAllTasks();
+      });
+
+      function renderWeeklyScheduleView() {
+        const d = DICT[state.lang] || DICT.ar;
+        const lockedPrompt = document.getElementById("weeklyLockedPrompt");
+        const grid = document.getElementById("weeklyScheduleGrid");
+        lockedPrompt.textContent = d.weeklyLockedNotice;
+
+        if (!isWeeklyScheduleComplete()) {
+          lockedPrompt.style.display = "block";
+          grid.style.display = "none";
+          grid.innerHTML = "";
+          return;
+        }
+
+        lockedPrompt.style.display = "none";
+        grid.style.display = "grid";
+        grid.innerHTML = "";
+
+        WEEK_DAYS.forEach((day) => {
+          const col = document.createElement("div");
+          col.className = "day-column";
+
+          const title = document.createElement("div");
+          title.className = "day-column-title";
+          title.textContent = day[state.lang] || day.ar;
+          col.appendChild(title);
+
+          const dayTasks = (state.weeklyTasks || []).filter((t) => t.day === day.key);
+          if (!dayTasks.length) {
+            const empty = document.createElement("div");
+            empty.className = "day-empty-note";
+            empty.textContent = d.emptyDayTasks;
+            col.appendChild(empty);
+          } else {
+            dayTasks.forEach((t) => {
+              const chip = document.createElement("div");
+              chip.className = "day-task-chip";
+              chip.textContent = `${t.details} (${t.fromTime} - ${t.toTime})`;
+              if (t.completed) {
+                chip.style.textDecoration = "line-through";
+                chip.style.opacity = "0.65";
+              }
+              col.appendChild(chip);
+            });
+          }
+
+          grid.appendChild(col);
+        });
+      }
+
+      function renderAllTasks() {
+        const d = DICT[state.lang] || DICT.ar;
+        updateDailyStats();
+        updateWeeklyOrgStats();
+
+        const dailyContainer = document.getElementById("dailyTasksContainer");
+        dailyContainer.innerHTML = "";
+        if (!state.dailyTasks.length) {
+          const empty = document.createElement("div");
+          empty.className = "panel-sub";
+          empty.textContent = d.emptyDailyTasks;
+          dailyContainer.appendChild(empty);
+        } else {
+          state.dailyTasks.forEach((task) => {
+            dailyContainer.appendChild(createTaskCardElement(task, "daily"));
+          });
+        }
+
+        const weeklyOrgContainer = document.getElementById("weeklyOrgTasksContainer");
+        weeklyOrgContainer.innerHTML = "";
+        if (!state.weeklyTasks.length) {
+          const empty = document.createElement("div");
+          empty.className = "panel-sub";
+          empty.textContent = d.emptyWeeklyOrgTasks;
+          weeklyOrgContainer.appendChild(empty);
+        } else {
+          state.weeklyTasks.forEach((task) => {
+            weeklyOrgContainer.appendChild(createTaskCardElement(task, "weekly"));
+          });
+        }
+
+        renderWeeklyScheduleView();
+      }
+
+      function getBatchQuotes(batchIdx) {
+        const categories = ["motivation", "daily", "discipline"];
+        const chosen = [];
+        for (let i = 0; i < 3; i++) {
+          const catKey = categories[(batchIdx + i) % categories.length];
+          const list = QUOTES[catKey];
+          const qObj = list[(batchIdx * 3 + i) % list.length];
+          chosen.push(qObj[state.lang] || qObj.ar);
+        }
+        return chosen;
+      }
+
+      function syncArchiveFromBatch(batchIdx) {
+        const items = getBatchQuotes(batchIdx);
+        items.forEach((text) => {
+          if (!state.archive.includes(text)) {
+            state.archive.unshift(text);
+          }
+        });
+        if (state.archive.length > 24) {
+          state.archive = state.archive.slice(0, 24);
+        }
+      }
+
+      function renderArchive() {
+        const container = document.getElementById("archiveContainer");
+        container.innerHTML = "";
+        state.archive.forEach((item) => {
+          const div = document.createElement("div");
+          div.className = "archive-item";
+          div.textContent = item;
+          container.appendChild(div);
+        });
+      }
+
+      function formatRemainingHMS(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        return [h, m, s].map((v) => String(v).padStart(2, "0")).join(":");
+      }
+
+      function renderQuote(animate = true) {
+        const d = DICT[state.lang] || DICT.ar;
+        const batchQuotes = getBatchQuotes(state.batchIndex);
+        syncArchiveFromBatch(state.batchIndex);
+        saveState();
+
+        if (state.quoteIndex < 0) state.quoteIndex = 0;
+        if (state.quoteIndex >= batchQuotes.length) state.quoteIndex = batchQuotes.length - 1;
+
+        const text = batchQuotes[state.quoteIndex];
+        const screen = document.getElementById("quoteScreen");
+        if (animate) {
+          typeContinuous(screen, text, 22);
+        } else {
+          typeRunId += 1;
+          screen.textContent = text;
+        }
+        document.getElementById("quoteCounterLabel").textContent = `${state.quoteIndex + 1} / ${batchQuotes.length}`;
+        renderArchive();
+      }
+
+      document.getElementById("btnPrevQuote").addEventListener("click", () => {
+        if (state.quoteIndex > 0) {
+          state.quoteIndex -= 1;
+          saveState();
+          renderQuote(true);
+        }
+      });
+
+      document.getElementById("btnNextQuote").addEventListener("click", () => {
+        const d = DICT[state.lang] || DICT.ar;
+        const batchQuotes = getBatchQuotes(state.batchIndex);
+        if (state.quoteIndex < batchQuotes.length - 1) {
+          state.quoteIndex += 1;
+          saveState();
+          renderQuote(true);
+          return;
+        }
+
+        const elapsed = Date.now() - Number(state.batchStart || Date.now());
+        if (elapsed >= TWELVE_H) {
+          state.batchIndex += 1;
+          state.batchStart = Date.now();
+          state.quoteIndex = 0;
+          saveState();
+          renderQuote(true);
+        } else {
+          showToast(d.waitNextBatch(formatRemainingHMS(TWELVE_H - elapsed)));
+        }
+      });
+
+      document.getElementById("btnReplayQuote").addEventListener("click", () => {
+        renderQuote(true);
+      });
+
+      function updateTimerRing() {
+        const circle = document.getElementById("timerRingCircle");
+        circle.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+        const ratio = totalTimerSeconds > 0 ? Math.max(0, Math.min(1, secondsLeft / totalTimerSeconds)) : 0;
+        const offset = RING_CIRCUMFERENCE * (1 - ratio);
+        circle.style.strokeDashoffset = String(offset);
+      }
+
+      function renderTimer() {
+        const d = DICT[state.lang] || DICT.ar;
+        const mins = Math.floor(secondsLeft / 60);
+        const secs = secondsLeft % 60;
+        document.getElementById("timerReadout").textContent =
+          `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+        const statusEl = document.getElementById("timerRingStatus");
+        if (timerPhase === "running") statusEl.textContent = d.timerRunning;
+        else if (timerPhase === "paused") statusEl.textContent = d.timerPaused;
+        else if (timerPhase === "ringing") statusEl.textContent = d.timerRinging;
+        else statusEl.textContent = d.timerReady;
+
+        updateTimerRing();
+      }
+
+      function startAlarmLoop(message) {
+        stopAlarmLoop();
+        timerPhase = "ringing";
+        renderTimer();
+        document.getElementById("stopAlarmBtn").style.display = "inline-block";
+        showToast(message);
+        playStrongAlarmPattern();
+        alarmTimerId = setInterval(() => {
+          playStrongAlarmPattern();
+        }, 1250);
+      }
+
+      function stopAlarmLoop() {
+        if (alarmTimerId) {
+          clearInterval(alarmTimerId);
+          alarmTimerId = null;
+        }
+        document.getElementById("stopAlarmBtn").style.display = "none";
+        if (timerPhase === "ringing") {
+          timerPhase = "ready";
+          renderTimer();
+        }
+      }
+
+      document.getElementById("stopAlarmBtn").addEventListener("click", stopAlarmLoop);
+
+      document.getElementById("customMinutesInput").addEventListener("change", (e) => {
+        const val = Math.max(1, Math.min(600, Number(e.target.value) || 1));
+        e.target.value = String(val);
+        state.customMinutes = val;
+        saveState();
+        if (!countdownId && timerPhase !== "ringing") {
+          totalTimerSeconds = val * 60;
+          secondsLeft = totalTimerSeconds;
+          timerPhase = "ready";
+          renderTimer();
+        }
+      });
+
+      document.getElementById("startTimerBtn").addEventListener("click", () => {
+        const d = DICT[state.lang] || DICT.ar;
+        ensureAudio();
+        stopAlarmLoop();
+        if (countdownId) return;
+
+        const mins = Math.max(1, Math.min(600, Number(document.getElementById("customMinutesInput").value) || 1));
+        state.customMinutes = mins;
+        saveState();
+
+        if (secondsLeft <= 0 || timerPhase === "ready") {
+          totalTimerSeconds = mins * 60;
+          secondsLeft = totalTimerSeconds;
+        }
+
+        timerPhase = "running";
+        renderTimer();
+
+        countdownId = setInterval(() => {
+          if (secondsLeft > 1) {
+            secondsLeft -= 1;
+            renderTimer();
+          } else {
+            secondsLeft = 0;
+            clearInterval(countdownId);
+            countdownId = null;
+            renderTimer();
+            startAlarmLoop(d.alarmDoneMsg);
+          }
+        }, 1000);
+      });
+
+      document.getElementById("pauseTimerBtn").addEventListener("click", () => {
+        if (countdownId) {
+          clearInterval(countdownId);
+          countdownId = null;
+          timerPhase = "paused";
+          renderTimer();
+        }
+      });
+
+      document.getElementById("resetTimerBtn").addEventListener("click", () => {
+        if (countdownId) {
+          clearInterval(countdownId);
+          countdownId = null;
+        }
+        stopAlarmLoop();
+        const mins = Math.max(1, Math.min(600, Number(document.getElementById("customMinutesInput").value) || 5));
+        totalTimerSeconds = mins * 60;
+        secondsLeft = totalTimerSeconds;
+        timerPhase = "ready";
+        renderTimer();
+      });
+
+      function renderReminders() {
+        const d = DICT[state.lang] || DICT.ar;
+        const listEl = document.getElementById("remindersList");
+        listEl.innerHTML = "";
+        (state.reminders || []).forEach((rem) => {
+          const row = document.createElement("div");
+          row.className = "reminder-row";
+
+          const info = document.createElement("div");
+          info.innerHTML = `<strong>${rem.title}</strong> • <span style="color:var(--text-muted);">${d.reminderEveryText(rem.intervalMinutes)}</span>`;
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-danger";
+          delBtn.textContent = d.btnDelete;
+          delBtn.addEventListener("click", () => {
+            state.reminders = state.reminders.filter((item) => item.id !== rem.id);
+            saveState();
+            renderReminders();
+          });
+
+          row.appendChild(info);
+          row.appendChild(delBtn);
+          listEl.appendChild(row);
+        });
+      }
+
+      document.getElementById("addReminderBtn").addEventListener("click", () => {
+        const d = DICT[state.lang] || DICT.ar;
+        const title = document.getElementById("reminderTitleInput").value.trim();
+        const mins = Math.max(1, Math.min(720, Number(document.getElementById("reminderIntervalInput").value) || 30));
+        if (!title) return;
+
+        state.reminders.push({
+          id: "rem_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          title,
+          intervalMinutes: mins,
+          lastFiredAt: Date.now()
+        });
+        document.getElementById("reminderTitleInput").value = "";
+        saveState();
+        renderReminders();
+        showToast(`${title} (${d.reminderEveryText(mins)})`);
+      });
+
+      setInterval(() => {
+        const d = DICT[state.lang] || DICT.ar;
+        const now = Date.now();
+        let changed = false;
+        (state.reminders || []).forEach((rem) => {
+          const intervalMs = Math.max(1, Number(rem.intervalMinutes) || 30) * 60 * 1000;
+          if (now - Number(rem.lastFiredAt || now) >= intervalMs) {
+            rem.lastFiredAt = now;
+            changed = true;
+            startAlarmLoop(d.reminderTriggeredMsg(rem.title));
+          }
+        });
+        if (changed) saveState();
+      }, 10000);
+
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.body.setAttribute("data-theme", theme);
+        document.querySelectorAll("[data-theme]").forEach((btn) => {
+          btn.classList.toggle("selected", btn.dataset.theme === theme);
+        });
+        saveState();
+      }
+
+      function applyLanguage(lang) {
+        state.lang = lang;
+        const d = DICT[lang] || DICT.ar;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document.body.setAttribute("lang", lang);
+
+        document.getElementById("obBrandName").textContent = d.brandName;
+        document.getElementById("obBrandTagline").textContent = d.brandSub;
+        document.getElementById("wsBrandName").textContent = d.brandName;
+        document.getElementById("wsBrandSub").textContent = d.brandSub;
+
+        document.getElementById("btnLangAr").textContent = "العربية 🇸🇦";
+        document.getElementById("btnLangEn").textContent = "English 🇺🇸";
+        document.getElementById("obLabelName").textContent = d.lblName;
+        document.getElementById("obNameInput").placeholder = d.phName;
+        document.getElementById("obLabelGoal").textContent = d.lblGoal;
+        document.getElementById("obGoalInput").placeholder = d.phGoal;
+
+        document.getElementById("btnThemeMale").textContent = d.btnMale;
+        document.getElementById("btnThemeHybrid").textContent = d.btnHybrid;
+        document.getElementById("btnThemeFemale").textContent = d.btnFemale;
+        document.getElementById("setBtnMale").textContent = d.btnMale;
+        document.getElementById("setBtnHybrid").textContent = d.btnHybrid;
+        document.getElementById("setBtnFemale").textContent = d.btnFemale;
+
+        document.getElementById("obReplayBtn").textContent = d.btnReplay;
+        document.getElementById("obPrevBtn").textContent = d.btnPrev;
+
+        document.getElementById("navDailyTasksBtn").textContent = d.navDaily;
+        document.getElementById("navWeeklyOrganizeBtn").textContent = d.navWeeklyOrg;
+        document.getElementById("navWeeklyScheduleBtn").textContent = d.navWeeklyView;
+        document.getElementById("navMotivationBtn").textContent = d.navMotivation;
+        document.getElementById("navTimerBtn").textContent = d.navTimer;
+        document.getElementById("navSettingsBtn").textContent = d.navSettings;
+
+        document.getElementById("dailyHeading").textContent = d.dailyHeading;
+        document.getElementById("dailySub").textContent = d.dailySub;
+        document.getElementById("lblDailyDetails").textContent = d.lblTaskDetails;
+        document.getElementById("dailyTaskDetails").placeholder = d.phDailyDetails;
+        document.getElementById("lblDailyTime").textContent = d.lblTaskTime;
+        document.getElementById("lblDailyFrom").textContent = d.lblFromTime;
+        document.getElementById("lblDailyTo").textContent = d.lblToTime;
+        document.getElementById("lblDailyPriority").textContent = d.lblTaskPriority;
+        document.getElementById("optDailyPrioNone").textContent = d.optPrioNone;
+        document.getElementById("optDailyPrioUrgent").textContent = d.optPrioUrgent;
+        document.getElementById("optDailyPrioToday").textContent = d.optPrioToday;
+        document.getElementById("optDailyPrioLater").textContent = d.optPrioLater;
+        document.getElementById("saveDailyTaskBtn").textContent = editingDailyId ? d.btnSaveEdit : d.btnAddTask;
+        document.getElementById("cancelDailyEditBtn").textContent = d.btnCancel;
+
+        document.getElementById("weeklyOrgHeading").textContent = d.weeklyOrgHeading;
+        document.getElementById("weeklyOrgSub").textContent = d.weeklyOrgSub;
+        document.getElementById("lblWeeklyDay").textContent = d.lblWeeklyDay;
+        document.getElementById("lblWeeklyDetails").textContent = d.lblTaskDetails;
+        document.getElementById("weeklyTaskDetails").placeholder = d.phWeeklyDetails;
+        document.getElementById("lblWeeklyTime").textContent = d.lblTaskTime;
+        document.getElementById("lblWeeklyFrom").textContent = d.lblFromTime;
+        document.getElementById("lblWeeklyTo").textContent = d.lblToTime;
+        document.getElementById("lblWeeklyPriority").textContent = d.lblTaskPriority;
+        document.getElementById("optWeeklyPrioNone").textContent = d.optPrioNone;
+        document.getElementById("optWeeklyPrioUrgent").textContent = d.optPrioUrgent;
+        document.getElementById("optWeeklyPrioToday").textContent = d.optPrioToday;
+        document.getElementById("optWeeklyPrioLater").textContent = d.optPrioLater;
+        document.getElementById("saveWeeklyTaskBtn").textContent = editingWeeklyId ? d.btnSaveEdit : d.btnAddTask;
+        document.getElementById("cancelWeeklyEditBtn").textContent = d.btnCancel;
+
+        document.getElementById("weeklyViewHeading").textContent = d.weeklyViewHeading;
+        document.getElementById("weeklyViewSub").textContent = d.weeklyViewSub;
+
+        document.getElementById("motHeading").textContent = d.motHeading;
+        document.getElementById("motSub").textContent = d.motSub;
+        document.getElementById("btnPrevQuote").textContent = d.btnPrevQuote;
+        document.getElementById("btnNextQuote").textContent = d.btnNextQuote;
+        document.getElementById("btnReplayQuote").textContent = d.btnReplayQuote;
+        document.getElementById("archiveTitle").textContent = d.archiveTitle;
+
+        document.getElementById("timerHeading").textContent = d.timerHeading;
+        document.getElementById("timerSub").textContent = d.timerSub;
+        document.getElementById("lblMinutes").textContent = d.lblMinutes;
+        document.getElementById("startTimerBtn").textContent = d.btnStart;
+        document.getElementById("pauseTimerBtn").textContent = d.btnPause;
+        document.getElementById("resetTimerBtn").textContent = d.btnResetTimer;
+        document.getElementById("stopAlarmBtn").textContent = d.btnStopAlarm;
+        document.getElementById("remindersHeading").textContent = d.remindersHeading;
+        document.getElementById("lblReminderTitle").textContent = d.lblReminderTitle;
+        document.getElementById("reminderTitleInput").placeholder = d.phReminderTitle;
+        document.getElementById("lblReminderInterval").textContent = d.lblReminderInterval;
+        document.getElementById("addReminderBtn").textContent = d.btnAddReminder;
+
+        document.getElementById("setHeading").textContent = d.setHeading;
+        document.getElementById("setSub").textContent = d.setSub;
+        document.getElementById("profBlockTitle").textContent = d.profBlockTitle;
+        document.getElementById("profSummaryText").textContent = d.profSummary(state.userName, state.userGoal);
+        document.getElementById("toggleProfileEditBtn").textContent = d.btnEditProfile;
+        document.getElementById("lblEditName").textContent = d.lblName;
+        document.getElementById("lblEditGoal").textContent = d.lblGoal;
+        document.getElementById("updateProfileBtn").textContent = d.btnUpdateProfile;
+        document.getElementById("cancelProfileEditBtn").textContent = d.btnCancel;
+        document.getElementById("lblSetTheme").textContent = d.lblSetTheme;
+        document.getElementById("lblSetLang").textContent = d.lblSetLang;
+        document.getElementById("lblAlarmSound").textContent = d.lblAlarmSound;
+        document.getElementById("optSiren").textContent = d.optSiren;
+        document.getElementById("optPulse").textContent = d.optPulse;
+        document.getElementById("optBell").textContent = d.optBell;
+        document.getElementById("btnFactoryReset").textContent = d.btnFactoryReset;
+        document.getElementById("closeToastBtn").textContent = d.btnOk;
+
+        document.getElementById("setLangSelect").value = lang;
+        document.getElementById("toggleTypingAudioBtn").textContent = state.keySound ? d.soundOn : d.soundOff;
+
+        syncPeriodLabels();
+        renderWeeklyDayStrip();
+        renderOnboardingStep();
+        renderAllTasks();
+        renderQuote(false);
+        renderTimer();
+        renderReminders();
+        saveState();
+      }
+
+      function renderOnboardingStep() {
+        const d = DICT[state.lang] || DICT.ar;
+        const step = state.onboardingStep || 1;
+        document.getElementById("obStepIndicator").textContent = d.stepProgress(step);
+
+        document.getElementById("obStep1").style.display = step === 1 ? "block" : "none";
+        document.getElementById("obStep2").style.display = step === 2 ? "block" : "none";
+        document.getElementById("obStep3").style.display = step === 3 ? "block" : "none";
+        document.getElementById("obStep4").style.display = step === 4 ? "block" : "none";
+
+        document.getElementById("obPrevBtn").style.display = step > 1 ? "inline-block" : "none";
+        const nextBtn = document.getElementById("obNextBtn");
+
+        if (step === 1) {
+          document.getElementById("obStepTitle").textContent = d.step1Title;
+          nextBtn.textContent = d.btnNext;
+        } else if (step === 2) {
+          document.getElementById("obStepTitle").textContent = d.step2Title;
+          nextBtn.textContent = d.btnNext;
+        } else if (step === 3) {
+          document.getElementById("obStepTitle").textContent = d.step3Title;
+          nextBtn.textContent = d.btnNext;
+        } else {
+          document.getElementById("obStepTitle").textContent = d.step4Title;
+          nextBtn.textContent = d.btnEnter;
+          typeContinuous(
+            document.getElementById("obWelcomeBox"),
+            d.welcomeText(state.userName || "...", state.userGoal || "..."),
+            24
+          );
+        }
+      }
+
+      document.querySelectorAll("#obStep1 [data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#obStep1 [data-lang]").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          applyLanguage(btn.dataset.lang);
+        });
+      });
+
+      document.querySelectorAll("#obStep3 [data-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyTheme(btn.dataset.theme);
+        });
+      });
+
+      document.getElementById("obReplayBtn").addEventListener("click", () => {
+        const d = DICT[state.lang] || DICT.ar;
+        typeContinuous(
+          document.getElementById("obWelcomeBox"),
+          d.welcomeText(state.userName || "...", state.userGoal || "..."),
+          24
+        );
+      });
+
+      document.getElementById("obPrevBtn").addEventListener("click", () => {
+        if (state.onboardingStep > 1) {
+          state.onboardingStep -= 1;
+          saveState();
+          renderOnboardingStep();
+        }
+      });
+
+      document.getElementById("obNextBtn").addEventListener("click", () => {
+        const d = DICT[state.lang] || DICT.ar;
+        const step = state.onboardingStep || 1;
+
+        if (step === 2) {
+          const nameVal = document.getElementById("obNameInput").value.trim();
+          const goalVal = document.getElementById("obGoalInput").value.trim();
+          if (!nameVal || !goalVal) {
+            showToast(d.errProfile);
+            return;
+          }
+          state.userName = nameVal;
+          state.userGoal = goalVal;
+          saveState();
+        }
+
+        if (step < 4) {
+          state.onboardingStep = step + 1;
+          saveState();
+          renderOnboardingStep();
+        } else {
+          state.onboardingDone = true;
+          saveState();
+          showWorkspace();
+        }
+      });
+
+      function showWorkspace() {
+        document.getElementById("onboardingWrap").style.display = "none";
+        document.getElementById("workspaceWrap").classList.add("active");
+        const d = DICT[state.lang] || DICT.ar;
+        document.getElementById("profSummaryText").textContent = d.profSummary(state.userName, state.userGoal);
+        renderAllTasks();
+        renderQuote(true);
+        renderTimer();
+        renderReminders();
+      }
+
+      document.querySelectorAll(".side-nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.section;
+          document.querySelectorAll(".side-nav-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.querySelectorAll(".section-panel").forEach((sec) => {
+            sec.classList.toggle("active", sec.id === targetId);
+          });
+          if (targetId === "secMotivation") {
+            renderQuote(true);
+          } else if (targetId === "secWeeklySchedule") {
+            renderWeeklyScheduleView();
+          }
+        });
+      });
+
+      document.getElementById("toggleProfileEditBtn").addEventListener("click", () => {
+        document.getElementById("editProfileName").value = state.userName || "";
+        document.getElementById("editProfileGoal").value = state.userGoal || "";
+        document.getElementById("profileEditorDrawer").classList.add("open");
+      });
+
+      document.getElementById("cancelProfileEditBtn").addEventListener("click", () => {
+        document.getElementById("profileEditorDrawer").classList.remove("open");
+      });
+
+      document.getElementById("updateProfileBtn").addEventListener("click", () => {
+        const d = DICT[state.lang] || DICT.ar;
+        const n = document.getElementById("editProfileName").value.trim();
+        const g = document.getElementById("editProfileGoal").value.trim();
+        if (!n || !g) {
+          showToast(d.errProfile);
+          return;
+        }
+        state.userName = n;
+        state.userGoal = g;
+        saveState();
+        document.getElementById("profSummaryText").textContent = d.profSummary(state.userName, state.userGoal);
+        document.getElementById("profileEditorDrawer").classList.remove("open");
+        showToast(d.profileUpdatedMsg);
+      });
+
+      document.querySelectorAll("#secSettings [data-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyTheme(btn.dataset.theme);
+        });
+      });
+
+      document.getElementById("setLangSelect").addEventListener("change", (e) => {
+        applyLanguage(e.target.value);
+      });
+
+      document.getElementById("alarmSoundSelect").addEventListener("change", (e) => {
+        state.alarmSound = e.target.value;
+        saveState();
+        playStrongAlarmPattern();
+      });
+
+      document.getElementById("toggleTypingAudioBtn").addEventListener("click", () => {
+        state.keySound = !state.keySound;
+        saveState();
+        const d = DICT[state.lang] || DICT.ar;
+        document.getElementById("toggleTypingAudioBtn").textContent = state.keySound ? d.soundOn : d.soundOff;
+      });
+
+      document.getElementById("btnFactoryReset").addEventListener("click", () => {
+        stopAlarmLoop();
+        if (countdownId) {
+          clearInterval(countdownId);
+          countdownId = null;
+        }
+        localStorage.removeItem(STORE_KEY);
+        window.location.reload();
+      });
+
+      populateHourMinuteSelects();
+      document.getElementById("obNameInput").value = state.userName || "";
+      document.getElementById("obGoalInput").value = state.userGoal || "";
+      document.getElementById("customMinutesInput").value = String(state.customMinutes || 5);
+      document.getElementById("alarmSoundSelect").value = state.alarmSound || "siren";
+      applyTheme(state.theme || "male");
+      applyLanguage(state.lang || "ar");
+
+      if (state.onboardingDone) {
+        showWorkspace();
+      }
+    })();
+  </script>
+</body>
+</html>
